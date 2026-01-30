@@ -160,7 +160,7 @@ class DisbursementRequest(BaseModel):
 
 @api_router.post("/auth/register")
 async def register(req: RegisterRequest):
-    existing_user = await db.users.find_one({"email": req.email}, {"_id": 0})
+    existing_user = await db.users.find_one({"email": req.email})
     if existing_user:
         raise HTTPException(status_code=400, detail="Email already registered")
     
@@ -181,7 +181,8 @@ async def register(req: RegisterRequest):
     await db.users.insert_one(user_doc)
     
     access_token = create_access_token(data={"sub": user_id, "role": req.role})
-    return {"access_token": access_token, "token_type": "bearer", "user": {k: v for k, v in user_doc.items() if k != "password"}}
+    clean_user = clean_mongo_doc(user_doc)
+    return {"access_token": access_token, "token_type": "bearer", "user": {k: v for k, v in clean_user.items() if k != "password"}}
 
 @api_router.post("/auth/login")
 async def login(req: LoginRequest):
