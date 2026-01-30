@@ -36,6 +36,26 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 1440
 UPLOAD_DIR = Path("/app/backend/uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
 
+def clean_mongo_doc(doc):
+    """Remove MongoDB ObjectId and other non-serializable fields"""
+    if doc is None:
+        return None
+    if isinstance(doc, list):
+        return [clean_mongo_doc(item) for item in doc]
+    if isinstance(doc, dict):
+        cleaned = {}
+        for key, value in doc.items():
+            if key == "_id":
+                continue
+            if isinstance(value, ObjectId):
+                cleaned[key] = str(value)
+            elif isinstance(value, (dict, list)):
+                cleaned[key] = clean_mongo_doc(value)
+            else:
+                cleaned[key] = value
+        return cleaned
+    return doc
+
 class UserRole:
     PATIENT = "patient"
     HOSPITAL = "hospital"
