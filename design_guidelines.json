@@ -1,0 +1,151 @@
+{
+  "project_name": "MedsCred",
+  "design_philosophy": {
+    "theme": "Light Mode First (Medical = Hygiene/Clarity)",
+    "core_concept": "Swiss Medical meets Fintech Trust",
+    "emotional_tone": "Professional, Secure, Empathetic, Efficient",
+    "anti_patterns": [
+      "Generic Bootstrap Blue",
+      "Sterile White-only backgrounds",
+      "Dark mode for medical data (hard to read in bright hospital environments)",
+      "Overly rounded 'playful' UI for serious finance"
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "weights": {
+      "headings": "font-semibold (600) or font-bold (700)",
+      "body": "font-normal (400) or font-medium (500)"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl tracking-tight",
+      "h2": "text-3xl tracking-tight",
+      "h3": "text-2xl font-semibold",
+      "body_lg": "text-lg leading-relaxed",
+      "body_base": "text-base leading-normal",
+      "caption": "text-sm text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Medical Teal",
+        "hex": "#0F766E",
+        "tailwind": "teal-700",
+        "usage": "Primary Actions, Brand Identity, Trust Indicators"
+      },
+      "secondary": {
+        "name": "Fintech Slate",
+        "hex": "#334155",
+        "tailwind": "slate-700",
+        "usage": "Headings, Secondary Actions, Sidebar"
+      },
+      "accent": {
+        "name": "Vitality Coral",
+        "hex": "#F43F5E",
+        "tailwind": "rose-500",
+        "usage": "Alerts, 'Action Needed', Critical Status"
+      },
+      "success": {
+        "name": "Approved Green",
+        "hex": "#10B981",
+        "tailwind": "emerald-500",
+        "usage": "Approvals, Disbursed, Completed"
+      },
+      "background": {
+        "app": "#F8FAFC",
+        "card": "#FFFFFF",
+        "sidebar": "#F1F5F9"
+      }
+    },
+    "gradients": {
+      "hero": "bg-gradient-to-br from-teal-50 to-slate-100",
+      "card_hover": "hover:bg-slate-50/50"
+    }
+  },
+  "layout_strategies": {
+    "landing_page": {
+      "grid": "Mode A: Tetris Grid",
+      "style": "Asymmetric, Storytelling, Trust-building",
+      "hero_section": "Split screen: Left text/CTA, Right immersive image with floating glass cards"
+    },
+    "patient_dashboard": {
+      "grid": "Mobile-First Stack",
+      "style": "Card-based, Timeline-centric, Simple",
+      "focus": "Current Loan Status, Repayment Actions"
+    },
+    "hospital_ops_dashboard": {
+      "grid": "Mode B: High Density Grid",
+      "style": "Sidebar Navigation, Dense Data Tables, Quick Action Panels",
+      "focus": "Efficiency, Search, Status Tracking"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-teal-700 hover:bg-teal-800 text-white shadow-sm rounded-md px-6 py-2 transition-all",
+      "secondary": "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-md px-6 py-2",
+      "ghost": "hover:bg-slate-100 text-slate-600"
+    },
+    "cards": {
+      "style": "bg-white border border-slate-100 shadow-sm rounded-lg p-6",
+      "hover": "transition-shadow hover:shadow-md"
+    },
+    "inputs": {
+      "style": "bg-white border-slate-200 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 rounded-md"
+    },
+    "status_badges": {
+      "base": "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium",
+      "variants": {
+        "pending": "bg-yellow-100 text-yellow-800",
+        "approved": "bg-emerald-100 text-emerald-800",
+        "rejected": "bg-rose-100 text-rose-800",
+        "processing": "bg-blue-100 text-blue-800"
+      }
+    }
+  },
+  "visual_assets": {
+    "images": {
+      "landing_hero": {
+        "url": "https://images.unsplash.com/photo-1758691462743-f9fc9e430d39",
+        "alt": "Doctor consulting patient via video call",
+        "usage": "Landing Page Hero / Hospital Login"
+      },
+      "patient_success": {
+        "url": "https://images.unsplash.com/photo-1758687126864-96b61e1b3af0",
+        "alt": "Happy family on sofa",
+        "usage": "Patient Dashboard Success State / NOC Download"
+      },
+      "ops_team": {
+        "url": "https://images.unsplash.com/photo-1758691736980-c619fa4203bb",
+        "alt": "Team brainstorming with sticky notes",
+        "usage": "Ops/Finance Dashboard Login or About Section"
+      },
+      "abstract_bg": {
+        "url": "https://images.unsplash.com/photo-1734597949864-0ee6637b0c3f",
+        "alt": "Abstract medical tech background",
+        "usage": "Subtle background for auth screens"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px, rounded joins"
+    }
+  },
+  "universal_guidelines": [
+    "Use 'Manrope' for all headings to give a modern medical feel.",
+    "Use 'Inter' for data tables and dense text.",
+    "Avoid pure black (#000000). Use Slate-900 (#0f172a) for text.",
+    "All interactive elements must have a `data-testid` attribute.",
+    "Use 'sonner' for toast notifications.",
+    "Do not use gradients for text.",
+    "Ensure high contrast for accessibility (WCAG AA).",
+    "Use 'lucide-react' for icons.",
+    "Components must use named exports.",
+    "Pages must use default exports."
+  ],
+  "instructions_to_main_agent": "Implement the multi-role dashboard using the defined color palette and typography. Prioritize the 'Patient' flow for simplicity and the 'Ops/Hospital' flow for data density. Use the provided image URLs for the respective sections. Ensure the 'Medical Teal' is the dominant brand color."
+}
