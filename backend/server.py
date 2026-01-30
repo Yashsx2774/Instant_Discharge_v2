@@ -186,12 +186,13 @@ async def register(req: RegisterRequest):
 
 @api_router.post("/auth/login")
 async def login(req: LoginRequest):
-    user = await db.users.find_one({"email": req.email}, {"_id": 0})
+    user = await db.users.find_one({"email": req.email})
     if not user or not verify_password(req.password, user["password"]):
         raise HTTPException(status_code=401, detail="Invalid email or password")
     
     access_token = create_access_token(data={"sub": user["id"], "role": user["role"]})
-    return {"access_token": access_token, "token_type": "bearer", "user": {k: v for k, v in user.items() if k != "password"}}
+    clean_user = clean_mongo_doc(user)
+    return {"access_token": access_token, "token_type": "bearer", "user": {k: v for k, v in clean_user.items() if k != "password"}}
 
 @api_router.get("/auth/me")
 async def get_me(current_user: dict = Depends(get_current_user)):
